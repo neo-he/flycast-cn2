@@ -1,13 +1,11 @@
 name: Build APK (zh_CN)
 
-# 手动触发；推送中文改动时也会自动触发
+# 只手动触发。
+# 原本还加了 push 触发，但实测一次 push 会同时引爆上游那 5 个 workflow
+# (android.yml / c-cpp.yml / switch.yml / uwp.yml / crowdin...)，既抢并发又烧额度，
+# 而且它们缺 secret 必然报红。所以这里改成只允许手动触发。
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'core/ui/settings_general.cpp'
-      - 'resources/i18n/zh_CN.po'
-      - '.github/workflows/build-cn-apk.yml'
 
 jobs:
   build:
